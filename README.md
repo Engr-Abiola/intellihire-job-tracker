@@ -1,36 +1,192 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# IntelliHire — AI-Ready Job Application Tracking & Analytics Platform
 
-## Getting Started
+> A production-ready SaaS application built with Next.js 14, TypeScript, PostgreSQL, Prisma, and Redis.  
+> Designed to simulate real-world scalable systems and prepare for AI-powered analytics integration.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🌐 Live Demo
+
+🔗 https://intellihire-demo.vercel.app  
+📦 Backend API: https://intellihire-api.onrender.com  
+
+---
+
+## 🛠 Tech Stack
+
+![Next.js](https://img.shields.io/badge/Next.js-14-black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15-blue)
+![Prisma](https://img.shields.io/badge/Prisma-ORM-2D3748)
+![Redis](https://img.shields.io/badge/Redis-Caching-red)
+![NextAuth](https://img.shields.io/badge/Auth-NextAuth-green)
+![SCSS](https://img.shields.io/badge/Styling-SCSS-pink)
+
+---
+
+## 📌 Problem This Project Solves
+
+Job seekers struggle to track applications, monitor interview progress, and measure success rate.
+
+IntelliHire solves this by:
+
+- Tracking job applications
+- Visualizing analytics
+- Measuring offer success rate
+- Preparing for AI-based resume scoring & prediction models
+
+---
+
+## ✨ Key Features
+
+### 🔐 Authentication
+- Secure login & registration (NextAuth)
+- Protected routes
+- Session management
+
+### Dashboard Analytics
+- Total Applications
+- Interview Count
+- Rejections
+- Offer Rate %
+- Status Distribution Chart
+
+### 🗂 Job Management
+- Create, edit, delete applications
+- Status filtering
+- Real-time UI updates
+
+### ⚡ Performance Optimization
+- Redis caching for dashboard queries
+- Server Components for optimized rendering
+
+---
+
+## 🧠 System Architecture
+
+```
+Client (Next.js App Router)
+        ↓
+Server Components
+        ↓
+API Routes
+        ↓
+Prisma ORM
+        ↓
+PostgreSQL (Neon)
+        ↓
+Redis Cache
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🗃 Database Schema
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### User
+- id
+- email
+- password
+- createdAt
 
-## Learn More
+### Application
+- id
+- company
+- position
+- status (Applied | Interview | Rejected | Offer)
+- createdAt
+- userId
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📁 Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+intellihire/
+│
+├── app/
+│   ├── (auth)/
+│   ├── dashboard/
+│   ├── api/
+│   └── layout.tsx
+│
+├── components/
+├── lib/
+├── prisma/
+├── styles/
+└── types/
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## ⚙️ Setup Instructions
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Clone repository
+2. Add environment variables
+
+```
+DATABASE_URL=
+NEXTAUTH_SECRET=
+REDIS_URL=
+```
+
+3. Install dependencies
+
+```
+npm install
+```
+
+4. Run migrations
+
+```
+npx prisma migrate dev
+```
+
+5. Start development server
+
+```
+npm run dev
+```
+
+---
+
+## 🚀 Deployment
+
+- Frontend → Vercel
+- Database → Neon PostgreSQL
+- Redis → Upstash
+- Backend APIs → Built-in Next.js API routes
+
+---
+
+## 🔮 Future AI Integration
+
+- Resume scoring engine
+- Interview probability prediction
+- Offer likelihood forecasting
+- NLP-based job description matching
+
+---
+
+## 🧑‍💻 Author
+
+**Abiola Jimoh Adeniyi**  
+Fullstack Software Engineer  
+Stack: Next.js, TypeScript, NestJS, PostgreSQL, Prisma
+
+---
+
+## 📈 Why This Project Matters
+
+This project demonstrates:
+
+✔ Modern Next.js 14 App Router architecture  
+✔ Production-ready folder structure  
+✔ Database modeling  
+✔ Caching strategy  
+✔ Secure authentication  
+✔ SaaS-style dashboard design  
+✔ AI-system readiness  
+
+---
+
+⭐ If you found this useful, feel free to star the repo!
